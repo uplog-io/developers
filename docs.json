@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "aspen",
   "name": "Uplog Developers",
   "description": "Connect AI apps to Uplog with MCP, and build on Uplog.",
   "colors": {
@@ -27,6 +27,18 @@
       "href": "https://app.uplog.io"
     }
   },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
+  },
   "navigation": {
     "tabs": [
       {
@@ -34,7 +46,9 @@
         "groups": [
           {
             "group": "Get started",
-            "pages": ["index"]
+            "pages": [
+              "index"
+            ]
           },
           {
             "group": "Uplog MCP",
@@ -52,13 +66,17 @@
         "groups": [
           {
             "group": "Uplog API",
-            "pages": ["api/overview"]
+            "pages": [
+              "api/overview"
+            ]
           }
         ]
       },
       {
         "tab": "Changelog",
-        "pages": ["changelog"]
+        "pages": [
+          "changelog"
+        ]
       }
     ]
   },
@@ -67,16 +85,31 @@
       {
         "header": "Uplog",
         "items": [
-          { "label": "Website", "href": "https://uplog.io" },
-          { "label": "Pricing", "href": "https://uplog.io/pricing" },
-          { "label": "Release notes", "href": "https://uplog.io/releases" }
+          {
+            "label": "Website",
+            "href": "https://uplog.io"
+          },
+          {
+            "label": "Pricing",
+            "href": "https://uplog.io/pricing"
+          },
+          {
+            "label": "Release notes",
+            "href": "https://uplog.io/releases"
+          }
         ]
       },
       {
         "header": "Legal",
         "items": [
-          { "label": "Terms of Service", "href": "https://uplog.io/legal/tos" },
-          { "label": "Privacy Policy", "href": "https://uplog.io/legal/privacy" }
+          {
+            "label": "Terms of Service",
+            "href": "https://uplog.io/legal/tos"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "https://uplog.io/legal/privacy"
+          }
         ]
       }
     ]

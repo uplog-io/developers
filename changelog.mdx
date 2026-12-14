@@ -1,18 +1,31 @@
 ---
 title: "Changelog"
-description: "Changes to Uplog MCP and the Uplog API."
-rss: true
 ---
 
-<Update label="December 2026" description="Uplog MCP">
+<Update label="December 14, 2026">
+  ## Edit notes in place with `uplog-update-note`
+
+  [`uplog-update-note`](/mcp/tools#notes) can now edit inside a note's body, not just its title and icon or the end of the note:
+
+  - **Find and replace**: replace exact text from the note's Markdown, one match or every match.
+  - **Replace the whole body**: blocks whose text didn't change keep their ids and comments.
+  - **Insert at a chosen place**: add Markdown at the start, or before or after a block you point to.
+
+  Untouched blocks, their comments and anything another person is typing at the same moment stay as they are.
+
+  ## Listed in the MCP Registry
+
+  Uplog MCP is listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as `io.uplog/uplog`, so MCP clients that browse the registry can find it.
+</Update>
+
+<Update label="December 13, 2026">
   ## Uplog MCP
 
-  Connect AI apps such as Claude, ChatGPT, Claude Code, Codex, Gemini and Grok to your Uplog notes.
+  Connect AI apps such as Claude, ChatGPT, Claude Code, Codex, Gemini and Grok to your Uplog notes at `https://mcp.uplog.io/mcp`.
 
   - Search and read notes, folders, tags, comments and attachments.
-  - Create and edit notes. `uplog-update-note` can find and replace text, replace a whole body, or insert Markdown at a chosen place, keeping untouched blocks and their comments.
-  - Organize notes, folders and tags, and work with comment threads.
-  - Listed in the MCP Registry as `io.uplog/uplog`.
+  - Create, move, archive and trash notes, and manage folders and tags.
+  - Add, edit and resolve comment threads.
 
-  See [Uplog MCP](/mcp/overview) to get started.
+  See [Uplog MCP](/mcp/overview) to get started, and [Connect an AI app](/mcp/connect) for setup in each app.
 </Update>
