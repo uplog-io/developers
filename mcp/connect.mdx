@@ -1,0 +1,108 @@
+---
+title: "Connect an AI app"
+description: "Add Uplog MCP to Claude, ChatGPT, Claude Code, Codex, Gemini, Grok or any MCP client."
+---
+
+Every app connects to the same server URL and signs in with your Uplog account:
+
+```text Server URL
+https://mcp.uplog.io/mcp
+```
+
+<Note>
+  You need an **Uplog Pro** plan. In Uplog, **Preferences › Features › MCP** shows the server URL, a shortcut to each app's connector settings, and every app you have connected.
+</Note>
+
+When the app opens Uplog, sign in if asked, check the app name on the consent screen, and choose **Continue**. If you see an app name you don't recognize, choose **Cancel**. On a Free plan, the consent screen offers an upgrade to Pro instead.
+
+## Chat apps
+
+<AccordionGroup>
+  <Accordion title="Claude" icon="message">
+    1. Open [Claude's connector settings](https://claude.ai/plugins/yours).
+    2. Add a custom connector. Name it `Uplog` and enter `https://mcp.uplog.io/mcp` as the URL.
+    3. Choose **Connect**, then sign in to Uplog and allow access.
+    4. In a chat, make sure Uplog is turned on in the tools menu, then ask about your notes.
+
+    The connector also works in the Claude desktop and mobile apps once it is added to your account.
+  </Accordion>
+  <Accordion title="ChatGPT" icon="message">
+    1. Open [ChatGPT's connector settings](https://chatgpt.com/settings/plugins-settings).
+    2. Create a connector with the name `Uplog` and the URL `https://mcp.uplog.io/mcp`, using OAuth.
+    3. Sign in to Uplog and allow access.
+    4. In a chat, add Uplog from the tools menu, then ask about your notes.
+  </Accordion>
+  <Accordion title="Gemini" icon="message">
+    1. Open [Gemini's connector settings](https://gemini.google.com/customize/connectors).
+    2. Add a custom connector with the URL `https://mcp.uplog.io/mcp`.
+    3. Sign in to Uplog and allow access.
+  </Accordion>
+  <Accordion title="Grok" icon="message">
+    1. Open [Grok's connector settings](https://grok.com/connectors).
+    2. Add a custom connector with the URL `https://mcp.uplog.io/mcp`.
+    3. Sign in to Uplog and allow access.
+  </Accordion>
+</AccordionGroup>
+
+## Coding agents
+
+<AccordionGroup>
+  <Accordion title="Claude Code" icon="terminal">
+    Add the server, then sign in from inside Claude Code:
+
+    ```bash
+    claude mcp add --transport http uplog https://mcp.uplog.io/mcp
+    ```
+
+    Start Claude Code, run `/mcp`, pick **uplog** and choose **Authenticate**. Your browser opens Uplog to approve the connection.
+  </Accordion>
+  <Accordion title="Codex" icon="terminal">
+    Add the server and sign in:
+
+    ```bash
+    codex mcp add uplog --url https://mcp.uplog.io/mcp
+    codex mcp login uplog
+    ```
+
+    Your browser opens Uplog to approve the connection. See the [Codex MCP docs](https://developers.openai.com/codex/mcp) for other options.
+  </Accordion>
+</AccordionGroup>
+
+## Other apps
+
+Most MCP clients accept a JSON configuration. Use the remote URL if your app supports remote (Streamable HTTP) servers:
+
+<CodeGroup>
+```json Remote (Streamable HTTP)
+{
+  "mcpServers": {
+    "uplog": {
+      "url": "https://mcp.uplog.io/mcp"
+    }
+  }
+}
+```
+
+```json Local bridge (STDIO)
+{
+  "mcpServers": {
+    "uplog": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.uplog.io/mcp"]
+    }
+  }
+}
+```
+</CodeGroup>
+
+The local bridge runs [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) on your computer to reach the remote server, for apps that can only start local servers. It needs Node.js.
+
+## Check the connection
+
+Ask your app something only Uplog can answer, for example:
+
+```text Example prompt
+Which Uplog account am I connected to, and what are my three most recently opened notes?
+```
+
+If the app says Uplog needs a Pro plan (`plan_required`), upgrade in Uplog and ask again. For anything else, see [Permissions and limits](/mcp/permissions#troubleshooting).

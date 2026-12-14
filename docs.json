@@ -1,0 +1,84 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Uplog Developers",
+  "description": "Connect AI apps to Uplog with MCP, and build on Uplog.",
+  "colors": {
+    "primary": "#171717",
+    "light": "#FAFAFA",
+    "dark": "#171717"
+  },
+  "favicon": "/favicon.png",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg",
+    "href": "https://developers.uplog.io"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "uplog.io",
+        "href": "https://uplog.io"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Open Uplog",
+      "href": "https://app.uplog.io"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": ["index"]
+          },
+          {
+            "group": "Uplog MCP",
+            "pages": [
+              "mcp/overview",
+              "mcp/connect",
+              "mcp/tools",
+              "mcp/permissions"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Uplog API",
+            "pages": ["api/overview"]
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "pages": ["changelog"]
+      }
+    ]
+  },
+  "footer": {
+    "links": [
+      {
+        "header": "Uplog",
+        "items": [
+          { "label": "Website", "href": "https://uplog.io" },
+          { "label": "Pricing", "href": "https://uplog.io/pricing" },
+          { "label": "Release notes", "href": "https://uplog.io/releases" }
+        ]
+      },
+      {
+        "header": "Legal",
+        "items": [
+          { "label": "Terms of Service", "href": "https://uplog.io/legal/tos" },
+          { "label": "Privacy Policy", "href": "https://uplog.io/legal/privacy" }
+        ]
+      }
+    ]
+  }
+}

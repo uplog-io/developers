@@ -1,0 +1,80 @@
+---
+title: "Uplog MCP"
+sidebarTitle: "Overview"
+description: "Give your AI assistant secure access to your Uplog notes."
+---
+
+Uplog MCP is a hosted [Model Context Protocol](https://modelcontextprotocol.io) server. When you connect it to an AI app, the app can search and read your notes, and, with your permission, create and edit them, all from the conversation you are already having.
+
+```text Server URL
+https://mcp.uplog.io/mcp
+```
+
+There is nothing to install or host. You add the server URL to your AI app, sign in to Uplog and approve the access. See [Connect an AI app](/mcp/connect).
+
+## What you can do
+
+<Tabs>
+  <Tab title="Find and summarize">
+    Ask questions across everything you have written.
+
+    ```text Example prompt
+    Find my notes about the onboarding redesign and summarize the decisions we made, with a link to each note.
+    ```
+  </Tab>
+  <Tab title="Capture">
+    Turn a conversation into a tidy note in the right folder.
+
+    ```text Example prompt
+    Write up the plan we just discussed as a new note in my Projects folder, with a checklist of next steps and the tag "planning".
+    ```
+  </Tab>
+  <Tab title="Edit in place">
+    Change part of a note without touching the rest.
+
+    ```text Example prompt
+    In my "Weekly review" note, mark the deploy task as done and move the meeting from 3 pm to 4 pm.
+    ```
+  </Tab>
+  <Tab title="Organize">
+    Clean up folders and tags in bulk.
+
+    ```text Example prompt
+    List the notes tagged "draft" that I haven't edited this month and archive the ones about last quarter.
+    ```
+  </Tab>
+  <Tab title="Review comments">
+    Catch up on feedback and reply.
+
+    ```text Example prompt
+    Show me the open comment threads on my launch checklist and reply to the question about the release date.
+    ```
+  </Tab>
+</Tabs>
+
+## How it works
+
+<Steps>
+  <Step title="Add the server">
+    Add `https://mcp.uplog.io/mcp` to your AI app as a custom connector or MCP server.
+  </Step>
+  <Step title="Sign in and approve">
+    The app opens Uplog. Sign in, check the app name and what it is asking for, and choose **Continue**.
+  </Step>
+  <Step title="Ask">
+    Your AI app now calls Uplog tools when a request needs your notes.
+  </Step>
+</Steps>
+
+## Supported apps
+
+Uplog MCP works with any app that supports remote MCP servers with OAuth. We test with Claude, Claude Code, ChatGPT, Codex, Gemini and Grok. Apps that can only run local servers can connect through a small bridge; see [Other apps](/mcp/connect#other-apps).
+
+<Columns cols={2}>
+  <Card title="Connect an AI app" icon="link" href="/mcp/connect">
+    Setup steps for each app.
+  </Card>
+  <Card title="Permissions and limits" icon="shield-check" href="/mcp/permissions">
+    What a connection can reach, and how to disconnect it.
+  </Card>
+</Columns>

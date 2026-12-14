@@ -1,0 +1,64 @@
+---
+title: "Permissions and limits"
+description: "What a connection can reach, how long it lasts, how to disconnect it, and what to do when a tool fails."
+---
+
+## What a connection can reach
+
+- **Your Space only.** A connection is linked to your Uplog account and its Space: your notes, folders, tags and comments.
+- **Never more than you.** Every tool runs with your own permissions. If you can't open or edit something in the app, the AI app can't either.
+- **Read and write.** On the consent screen you see what the app asks for:
+  - Read your notes, folders, tags and comments
+  - Create and edit notes, move them to the trash or archive, and write comments
+- **Moving to the trash needs your yes.** `uplog-trash-notes` first lists what it would move, and moves nothing until the app confirms with you. Trashed notes can be restored for 30 days.
+- **Pro plan.** Connections need Uplog Pro. If your plan ends, the connection stays, but tools answer `plan_required` until you upgrade again.
+
+Uplog never receives your conversation with the AI app, only the tool requests the app sends. See the [Privacy Policy](https://uplog.io/legal/privacy) for what we keep.
+
+## See and remove connections
+
+<Steps>
+  <Step title="Open the MCP settings">
+    In Uplog, open **Preferences › Features › MCP**. Every connected app is listed with when it was first connected and last used.
+  </Step>
+  <Step title="Remove a connection">
+    Select the app and choose **Remove**. Its access stops at once.
+  </Step>
+</Steps>
+
+To use the app again later, connect it again from the app.
+
+Connections also end on their own:
+
+| | |
+|---|---|
+| Access token | Lasts one hour. The AI app renews it in the background. |
+| Unused connection | Ends after 60 days without use. |
+| Removed connection | Its record is deleted 30 days after it ends. |
+
+## Limits
+
+| | Limit |
+|---|---|
+| Notes per `uplog-create-notes` call | 20 |
+| Note text per `uplog-fetch` | About 100,000 characters. A longer note is cut at a block boundary, and the result says where to continue. |
+| Image upload (`uplog-create-file-upload`, `uplog-create-attachment`) | 20 MiB, images only |
+| Reading an attachment (`uplog-download-attachment`) | Text files up to 200 KB, images up to 5 MB |
+
+Requests are also rate limited. When a limit is reached, the tool answers `rate_limited`; wait a moment and try again.
+
+## Troubleshooting
+
+Tools explain what went wrong in plain words, and most errors also carry one of these codes:
+
+| Code | What it means | What to do |
+|---|---|---|
+| `plan_required` | The account isn't on Uplog Pro. | Upgrade, then ask again. |
+| `object_not_found` | The note, folder or comment doesn't exist, or it's in the trash. | Check the link or id, or restore the note. |
+| `restricted_resource` | The connection is missing a permission, or the Space is read-only (for example after a failed payment). | Connect the app again and approve it, or check your plan in Uplog. |
+| `validation_error` | A value in the request isn't valid. | The message names the field. The AI app usually fixes it and retries. |
+| `no_match` | `uplog-update-note` couldn't find the text it wanted to replace. | The app should fetch the note again and copy the text exactly. |
+| `rate_limited` | Too many requests in a short time. | Wait a moment and try again. |
+| `service_unavailable` | Uplog is busy or under maintenance. | Try again shortly. |
+
+If the AI app can't connect at all, remove Uplog from the app, add it again, and sign in once more. Still stuck? Write to [support@uplog.io](mailto:support@uplog.io).

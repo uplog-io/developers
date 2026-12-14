@@ -1,0 +1,71 @@
+---
+title: "Tools"
+description: "The tools Uplog MCP gives an AI app, grouped by what they do."
+---
+
+Your AI app picks tools on its own based on what you ask, so you rarely need these names. They help when you want to steer it, or to check what a connection can do.
+
+Each tool is marked **Read** or **Write**. Read tools never change anything, so AI apps can run them without asking. Many apps ask you before running a Write tool. Tool names start with `uplog-`.
+
+## Notes
+
+| Tool | Access | What it does |
+|---|---|---|
+| `uplog-search` | Read | Search note titles and bodies and folder names. Results include the folder path, tags, last edit time and the matching text. |
+| `uplog-fetch` | Read | Read a note as Markdown, or a folder with what's inside it. Accepts an id or a note URL. |
+| `uplog-list-notes` | Read | Recently opened, pinned, archived or trashed notes. |
+| `uplog-list-backlinks` | Read | Notes that @mention a note, most recently edited first. |
+| `uplog-create-notes` | Write | Create up to 20 notes at once, each with a title, icon, tags and a Markdown body. |
+| `uplog-update-note` | Write | Change a note's title or icon, find and replace text in its body, replace the whole body, or insert Markdown at a chosen place. |
+| `uplog-duplicate-note` | Write | Copy a note with its body and tags. Runs as a task you can check with `uplog-get-async-task`. |
+| `uplog-move-notes` | Write | Move notes to another folder. |
+| `uplog-set-notes-archived` | Write | Archive notes or bring them back. |
+| `uplog-trash-notes` | Write | Move notes to the trash. The app must confirm with you first; trashed notes can be restored for 30 days. |
+| `uplog-restore-notes` | Write | Restore notes from the trash. |
+| `uplog-update-note-tags` | Write | Add or remove tags on a note. New tag names are created. |
+
+<Tip>
+  `uplog-update-note` edits only what changes. Untouched paragraphs, their comments and anything another person is typing at the same moment stay as they are.
+</Tip>
+
+## Folders and tags
+
+| Tool | Access | What it does |
+|---|---|---|
+| `uplog-list-folders` | Read | All folders as a tree, with each folder's path. |
+| `uplog-list-tags` | Read | All tags in the Space. |
+| `uplog-create-folder` | Write | Create a folder, at the top level or inside another folder. |
+| `uplog-update-folder` | Write | Rename a folder, change its icon or move it. |
+| `uplog-create-tags` | Write | Create tags. An existing name (ignoring case) is returned as it is. |
+
+## Comments
+
+| Tool | Access | What it does |
+|---|---|---|
+| `uplog-get-comments` | Read | Comment threads on a note or a block, with the quoted text. |
+| `uplog-create-comment` | Write | Start a thread on a note or on a passage, or reply in a thread. |
+| `uplog-update-comment` | Write | Edit a comment written through this account. |
+| `uplog-delete-comment` | Write | Delete a comment written through this account. |
+| `uplog-set-thread-resolved` | Write | Resolve or reopen a thread. |
+
+## Files and images
+
+| Tool | Access | What it does |
+|---|---|---|
+| `uplog-download-attachment` | Read | Read a text file attached to a note, or look at an image in it. |
+| `uplog-get-file-urls` | Read | Short-lived download links for files in a note. |
+| `uplog-create-file-upload` | Write | Upload an image from your computer, then place it in a note. |
+| `uplog-create-attachment` | Write | Have Uplog copy an image from a public URL, then place it in a note. |
+
+## Account
+
+| Tool | Access | What it does |
+|---|---|---|
+| `uplog-get-self` | Read | The account and Space this connection is linked to, including the plan. |
+| `uplog-get-users` | Read | People in the Space: you and the guests you shared notes with. |
+| `uplog-get-tool-access` | Read | This connection's plan, permissions and available tools. |
+| `uplog-get-async-task` | Read | The status of a running task, such as a duplicate. |
+
+## ChatGPT search and fetch
+
+ChatGPT expects its search and fetch tools under the standard names `search` and `fetch`. When ChatGPT connects, Uplog offers these in place of `uplog-search` and `uplog-fetch`. They find and read the same notes, with results in the shape ChatGPT expects. Every other tool keeps its name.
