@@ -11,7 +11,7 @@ description: "What a connection can reach, how long it lasts, how to disconnect 
   - Read your notes, folders, tags and comments
   - Create and edit notes, move them to the trash or archive, and write comments
 - **Moving to the trash needs your yes.** `uplog-trash-notes` first lists what it would move, and moves nothing until the app confirms with you. Trashed notes can be restored for 30 days.
-- **Pro plan.** Connections need Uplog Pro. If your plan ends, the connection stays, but tools answer `plan_required` until you upgrade again.
+- **Pro plan.** Connections need a paid Uplog Pro plan: a subscription or a Pro gift. They aren't available during the free trial. If your plan ends, the connection stays, but tools answer `plan_required` until you upgrade again.
 
 Uplog never receives your conversation with the AI app, only the tool requests the app sends. See the [Privacy Policy](https://uplog.io/legal/privacy) for what we keep.
 
@@ -53,7 +53,7 @@ Tools explain what went wrong in plain words, and most errors also carry one of 
 
 | Code | What it means | What to do |
 |---|---|---|
-| `plan_required` | The account isn't on Uplog Pro. | Upgrade, then ask again. |
+| `plan_required` | The account isn't on Uplog Pro, for example during the free trial. | Upgrade, then ask again. |
 | `object_not_found` | The note, folder or comment doesn't exist, or it's in the trash. | Check the link or id, or restore the note. |
 | `restricted_resource` | The connection is missing a permission, or the Space is read-only (for example after a failed payment). | Connect the app again and approve it, or check your plan in Uplog. |
 | `validation_error` | A value in the request isn't valid. | The message names the field. The AI app usually fixes it and retries. |
